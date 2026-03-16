@@ -1,0 +1,30 @@
+{
+  "name": "planet-signals",
+  "version": "2.0.0",
+  "description": "Interactive Earth map with real-time messaging signals - Dark/Light theme with city detection",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "globe",
+    "realtime",
+    "socket.io",
+    "leaflet",
+    "signals",
+    "geolocation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2",
+    "sqlite3": "^5.1.6",
+    "uuid": "^9.0.1"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

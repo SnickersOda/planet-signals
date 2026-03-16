@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planet Signals - Global Communication Network</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.1/MarkerCluster.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.1/MarkerCluster.Default.min.css" />
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="mapContainer" class="map-container"></div>
+
+    <!-- Crosshair Reticle -->
+    <div class="map-crosshair" id="crosshair"></div>
+
+    <!-- Floating Header -->
+    <div class="header-float">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">PLANET SIGNALS</span>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label">SIGNALS</span>
+                    <span class="stat-value" id="messageCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">REGION</span>
+                    <span class="stat-value" id="regionLabel">DETECTING</span>
+                </div>
+            </div>
+            <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+                🌙
+            </button>
+        </div>
+    </div>
+
+    <!-- Signal Composer (Map Signals) -->
+    <div class="composer-panel signal-panel">
+        <div class="composer-header">
+            <h3>📍 PLANET SIGNAL</h3>
+            <button class="composer-toggle" id="signalToggle">−</button>
+        </div>
+        <div class="composer-content" id="signalContent">
+            <input type="text" id="signalUsername" class="composer-input" placeholder="YOUR NAME" maxlength="30">
+            <textarea id="signalText" class="composer-input" placeholder="CLICK MAP TO PLACE SIGNAL..." maxlength="280" rows="3"></textarea>
+            <div class="location-info" id="locationInfo">
+                <small>📍 Select location on map</small>
+            </div>
+            <div class="composer-footer">
+                <span class="char-count"><span id="signalChar">0</span>/280</span>
+                <button id="sendSignal" class="btn-send">TRANSMIT</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Composer (Regional Chat) -->
+    <div class="composer-panel chat-panel">
+        <div class="composer-header">
+            <h3>💬 REGIONAL CHAT</h3>
+            <button class="composer-toggle" id="chatToggle">−</button>
+        </div>
+        <div class="composer-content" id="chatContent">
+            <input type="text" id="chatUsername" class="composer-input" placeholder="YOUR NAME" maxlength="30">
+            <textarea id="chatText" class="composer-input" placeholder="TYPE MESSAGE..." maxlength="280" rows="3"></textarea>
+            <div class="composer-footer">
+                <span class="char-count"><span id="chatChar">0</span>/280</span>
+                <button id="sendChat" class="btn-send">SEND</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Chat Panel -->
+    <div class="global-chat-panel">
+        <div class="chat-header">
+            <h3>GLOBAL CHAT</h3>
+            <button class="chat-toggle" id="chatPanelToggle">−</button>
+        </div>
+
+        <div class="chat-content" id="chatContent">
+            <div class="region-selector">
+                <button class="region-btn active" data-region="Global">GLOBAL</button>
+                <button class="region-btn" data-region="North America">NA</button>
+                <button class="region-btn" data-region="South America">SA</button>
+                <button class="region-btn" data-region="Europe">EU</button>
+                <button class="region-btn" data-region="Africa">AF</button>
+                <button class="region-btn" data-region="Asia">AS</button>
+                <button class="region-btn" data-region="Oceania">OC</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-placeholder">
+                    <span>WAITING FOR MESSAGES...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>INITIALIZING GLOBAL NETWORK</p>
+        </div>
+    </div>
+
+    <!-- Message Info Popup -->
+    <div class="message-info-popup" id="messagePopup">
+        <div class="popup-content">
+            <button class="popup-close" id="popupClose">✕</button>
+            <div class="popup-header">
+                <h4 id="popupUsername"></h4>
+                <span id="popupTime"></span>
+            </div>
+            <div class="popup-location" id="popupLocation"></div>
+            <p id="popupText"></p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.1/leaflet.markercluster.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
